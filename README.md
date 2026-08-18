@@ -2,11 +2,6 @@
 
 ### Agentic remodeling of a coarse-grained bacterial cell wall
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![NumPy](https://img.shields.io/badge/NumPy-Scientific%20Computing-013243?logo=numpy&logoColor=white)](https://numpy.org/)
-[![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)](#status)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
 > A research prototype that combines a coarse-grained mechanical model of the bacterial peptidoglycan cell wall with enzyme-inspired local remodeling and an exploratory multi-agent decision-making layer.
 
 ---
