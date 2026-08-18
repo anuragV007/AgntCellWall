@@ -45,27 +45,8 @@ The internship work established local enzyme-mediated remodeling and an explorat
 
 ## Visual overview
 
-> **Add the final simulation GIF here before publishing:** `assets/cellwall-remodeling.gif`
 
-![Cell-wall remodeling animation](assets/cellwall-remodeling.gif)
-
-The intended showcase sequence is:
-
-```text
-Initial cylindrical mesh
-        ↓
-Turgor-driven deformation
-        ↓
-Enzyme movement
-        ↓
-New material insertion
-        ↓
-New crosslink formation
-        ↓
-Selected crosslink cleavage
-        ↓
-Mechanical relaxation / remodeling
-```
+![Cell-wall remodeling animation](results/plot demo.gif)
 
 ---
 
@@ -111,8 +92,6 @@ Mechanical relaxation / remodeling
                               Next step
 ```
 
-See [`docs/architecture.md`](docs/architecture.md) for the module-level breakdown.
-
 ---
 
 ## Repository structure
@@ -147,76 +126,12 @@ naviclar-ai/
 │   ├── cellwall_v2.ipynb        # longitudinal expansion stage
 │   └── cellwall_v3.ipynb        # later simulation experiments
 │
-├── outputs/
-│   └── plots/                   # curated result figures
+├── results/                     # curated result figures
 │
-├── assets/                      # showcase visuals for the README
-├── docs/architecture.md
-├── tests/test_smoke.py
-├── plot_results.py
+├── architecture.md
 ├── run_agent.py
-├── requirements.txt
-├── pyproject.toml
-├── CITATION.cff
-├── LICENSE
 └── README.md
 ```
-
----
-
-## Quick start
-
-### 1. Clone
-
-```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/naviclar-ai.git
-cd naviclar-ai
-```
-
-### 2. Create a virtual environment
-
-**Windows PowerShell:**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the physics simulation
-
-From the repository root:
-
-```bash
-python -m simulation.main
-```
-
-### 5. Run the exploratory multi-agent experiment
-
-```bash
-python run_agent.py
-```
-
-The experiment logs agent interactions and can produce plots/animations depending on the configuration in `simulation/config.py`.
-
-### 6. Generate plots
-
-```bash
-python plot_results.py
-```
-
 ---
 
 ## The cell-wall model
@@ -306,23 +221,7 @@ Agent memory stores state-action-reward transitions and supports analysis of pre
 
 `MultiAgentController` coordinates three remodeling agents operating on a shared cell-wall environment, enabling experiments with decentralized local decisions and shared physical consequences.
 
----
 
-## Experimental outputs
-
-The analysis scripts can track:
-
-- cell-wall radius
-- cell-wall length
-- number of active crosslinks
-- remodeling actions
-- enzyme activity
-- reward over simulation steps
-- cumulative reward across agents
-
-Representative figures can be stored under `outputs/plots/`.
-
-For the public repository, prefer committing **final, interpretable figures** rather than every raw simulation artifact.
 
 ---
 
@@ -366,55 +265,6 @@ These limitations are important: the goal is to provide a transparent experiment
 
 ---
 
-## Roadmap
-
-- [ ] Add robust mesh/topology constraints during local remodeling
-- [ ] Improve collision and neighborhood handling
-- [ ] Add stronger stress/strain observables to the agent state
-- [ ] Compare fixed-rule, heuristic, and learned remodeling policies
-- [ ] Add controlled ablation experiments
-- [ ] Quantify stability, growth rate, and remodeling efficiency
-- [ ] Add reproducible experiment configuration files
-- [ ] Add automated tests for topology-preserving remodeling
-- [ ] Evaluate learned planners against rule-based baselines
-
----
-
-## Reproducibility
-
-Experiments are configured centrally through `simulation/config.py`. The default configuration includes a fixed random seed, making deterministic behavior easier to reproduce when the underlying numerical path is deterministic.
-
-For serious experiments, record:
-
-```text
-configuration
-random seed
-integrator
-number of strands
-beads per strand
-pressure parameters
-crosslink parameters
-remodeling probabilities
-agent/planner configuration
-reward configuration
-```
-
-Do not treat a single GIF or a single simulation trajectory as evidence of general biological behavior; use repeated runs and controlled comparisons for scientific claims.
-
----
-
-## Development
-
-Run the smoke tests with:
-
-```bash
-pip install pytest
-pytest
-```
-
-Keep generated artifacts out of source control unless they are intentionally selected as reproducible project outputs.
-
----
 
 ## Acknowledgements
 
@@ -422,15 +272,7 @@ Developed during an internship/research project at **IIT Delhi** under the guida
 
 ---
 
-## License
-
-MIT License. See [`LICENSE`](LICENSE).
-
----
-
 ## Author
 
 **Anurag Vashisht**  
-M.Tech Computer Science & Engineering, IIT Roorkee
 
-If you find the framework useful, feel free to ⭐ the repository or open an issue with ideas for extending the remodeling model.
